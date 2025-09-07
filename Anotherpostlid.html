@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postinlid Courier – Fast, Reliable Shipping</title>
+  <meta name="description" content="Postinlid – a modern courier service with real-time shipment tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Inter, sans-serif; margin:0; background:linear-gradient(135deg,#0b1020,#1e1e60); color:#f9f9f9}
+    header{padding:20px; background:linear-gradient(90deg,#6c56ff,#00c6ff); display:flex; align-items:center; justify-content:space-between; box-shadow:0 4px 12px rgba(0,0,0,.3)}
+    header .brand{font-weight:800; font-size:24px; color:#fff; text-decoration:none; letter-spacing:1px}
+    nav a{margin-left:20px; color:#fff; font-weight:600; text-decoration:none; transition:color .3s}
+    nav a:hover{color:#ffe96c}
+    .wrap{max-width:950px; margin:0 auto; padding:30px 20px}
+    h1,h2,h3{color:#ffe96c; text-shadow:1px 1px 3px rgba(0,0,0,.4)}
+    .card{background:linear-gradient(135deg,#1e1e60,#2e2e80); border:none; border-radius:16px; padding:24px; margin-top:24px; box-shadow:0 6px 16px rgba(0,0,0,.4); transition:transform .3s, opacity 1s ease}
+    .card:hover{transform:translateY(-4px)}
+    label{display:block; margin-bottom:8px; font-weight:600}
+    input{width:100%; padding:14px; border-radius:10px; border:2px solid #6c56ff; background:#0d1433; color:#fff; font-size:16px}
+    input:focus{outline:none; border-color:#ffe96c; box-shadow:0 0 8px #ffe96c}
+    button{margin-top:12px; padding:12px 20px; border:none; border-radius:10px; background:linear-gradient(90deg,#6c56ff,#00c6ff); color:#fff; font-size:16px; font-weight:600; cursor:pointer; transition:transform .2s, box-shadow .3s}
+    button:hover{transform:scale(1.05); box-shadow:0 4px 12px rgba(0,0,0,.4)}
+    .status{margin-top:16px; padding:14px; border-radius:12px; background:#0c1430; border:2px solid #6c56ff; box-shadow:inset 0 0 10px rgba(108,86,255,.5)}
+    footer{padding:20px; text-align:center; background:linear-gradient(90deg,#6c56ff,#00c6ff); margin-top:40px; color:#fff; font-weight:600}
+    img.cargo{width:100%; border-radius:16px; margin-top:20px; box-shadow:0 4px 12px rgba(0,0,0,.4)}
+    .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:30px}
+    .gallery img{width:100%; border-radius:14px; height:180px; object-fit:cover; cursor:pointer; transition:transform .3s, box-shadow .3s, opacity 1s ease; opacity:0; transform:translateY(20px)}
+    .gallery img.show{opacity:1; transform:translateY(0)}
+    .card.hidden, .gallery img.hidden{opacity:0; transform:translateY(20px)}
+    .card.show{opacity:1; transform:translateY(0)}
+    /* Lightbox */
+    .lightbox{position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:none; align-items:center; justify-content:center; z-index:9999}
+    .lightbox img{max-width:85%; max-height:85%; border-radius:16px; box-shadow:0 0 25px rgba(0,0,0,.6)}
+    .lightbox:target{display:flex}
+    .close{position:absolute; top:20px; right:30px; font-size:36px; color:#ffe96c; text-decoration:none; font-weight:bold}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">Postinlid</a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#airport">Airport</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>Track Your Shipment</h1>
+    <div class="card hidden">
+      <form id="trackForm">
+        <label for="trackingNumber">Tracking number</label>
+        <input id="trackingNumber" name="trackingNumber" type="text" placeholder="Enter tracking number" required />
+        <button type="submit">Track</button>
+      </form>
+      <div id="trackResult" class="status" style="display:none"></div>
+    </div>
+
+    <img class="cargo hidden" src="https://images.unsplash.com/photo-1586528116311-ad8e1fddf24f?auto=format&fit=crop&w=1200&q=80" alt="Cargo truck">
+
+    <section id="services">
+      <h2>Services</h2>
+      <div class="card hidden">
+        <img class="cargo" src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80" alt="Express delivery">
+        <h3>Express Delivery</h3>
+        <p>Overnight priority service for urgent shipments.</p>
+      </div>
+      <div class="card hidden">
+        <img class="cargo" src="https://images.unsplash.com/photo-1605615071350-2664d6c8c7b2?auto=format&fit=crop&w=1200&q=80" alt="Standard parcel">
+        <h3>Standard Delivery</h3>
+        <p>Reliable ground service (2–4 business days).</p>
+      </div>
+      <div class="card hidden">
+        <img class="cargo" src="https://images.unsplash.com/photo-1607083207373-11c042b0c5b9?auto=format&fit=crop&w=1200&q=80" alt="Same-day courier">
+        <h3>Same-Day Local</h3>
+        <p>Bike and van couriers for intra-city deliveries.</p>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Cargo Gallery</h2>
+      <div class="gallery">
+        <a href="#img1"><img class="hidden" src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?auto=format&fit=crop&w=1200&q=80" alt="Warehouse"></a>
+        <a href="#img2"><img class="hidden" src="https://images.unsplash.com/photo-1590490360180-75552f6b94b5?auto=format&fit=crop&w=1200&q=80" alt="Loading cargo"></a>
+        <a href="#img3"><img class="hidden" src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80" alt="Truck on road"></a>
+        <a href="#img4"><img class="hidden" src="https://images.unsplash.com/photo-1586528116311-ad8e1fddf24f?auto=format&fit=crop&w=1200&q=80" alt="Air cargo"></a>
+      </div>
+    </section>
+
+    <section id="airport">
+      <h2>Airport Cargo Gallery</h2>
+      <div class="gallery">
+        <a href="#ap1"><img class="hidden" src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1200&q=80" alt="Airport runway"></a>
+        <a href="#ap2"><img class="hidden" src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=1200&q=80" alt="Airplane loading"></a>
+        <a href="#ap3"><img class="hidden" src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=80" alt="Cargo terminal"></a>
+        <a href="#ap4"><img class="hidden" src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=1200&q=80" alt="Airport hangar"></a>
+      </div>
+    </section>
+
+    <!-- Lightbox Cargo -->
+    <div id="img1" class="lightbox">
+      <a href="#gallery" class="close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?auto=format&fit=crop&w=1600&q=80" alt="Warehouse">
+    </div>
+    <div id="img2" class="lightbox">
+      <a href="#gallery" class="close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1590490360180-75552f6b94b5?auto=format&fit=crop&w=1600&q=80" alt="Loading cargo">
+    </div>
+    <div id="img3" class="lightbox">
+      <a href="#gallery" class="close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1600&q=80" alt="Truck on road">
+    </div>
+    <div id="img4" class="lightbox">
+      <a href="#gallery" class="close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8e1fddf24f?auto=format&fit=crop&w=1600&q=80" alt="Air cargo">
+    </div>
+
+    <!-- Lightbox Airport -->
+    <div id="ap1" class="lightbox">
+      <a href="#airport" class="close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1600&q=80" alt="Airport runway">
+    </div>
+    <div id="ap2" class="lightbox">
+      <a href="#airport" class="close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=1600&q=80" alt="Airplane loading">
+    </div>
+    <div id="ap3" class="lightbox">
+      <a href="#airport" class="close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1600&q=80" alt="Cargo terminal">
+    </div>
+    <div id="ap4" class="lightbox">
+      <a href="#airport" class="close">&times;</a>
+      <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=1600&q=80" alt="Airport hangar">
+    </div>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>Email: support@postinlid.com</p>
+      <p>Phone: +268 2400 0000</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Postinlid Courier</p>
+  </footer>
+
+  <script>
+    const SHIPMENTS = {
+      "PNL123456789": {status:"Out for Delivery", eta:"2025-09-07", origin:"Mbabane", destination:"Manzini"}
+    };
+
+    const form = document.getElementById('trackForm');
+    const result = document.getElementById('trackResult');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const num = document.getElementById('trackingNumber').value.trim().toUpperCase();
+      const data = SHIPMENTS[num];
+      result.style.display = 'block';
+      if(!data){
+        result.innerHTML = `<strong>Not found</strong><p>Please check the tracking number and try again.</p>`;
+        return;
+      }
+      result.innerHTML = `
+        <h3>Shipment ${num}</h3>
+        <p>Status: <strong>${data.status}</strong></p>
+        <p>From ${data.origin} to ${data.destination}</p>
+        <p>ETA: ${data.eta}</p>
+      `;
+    });
+
+    // Reveal on scroll animation
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, {threshold:0.2});
+
+    document.querySelectorAll('.card, .gallery img, .cargo').forEach(el=>{
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
